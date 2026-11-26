@@ -14,24 +14,18 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (y) => {
-    const prev = scrollY.getPrevious() ?? 0;
     setScrolled(y > 40);
-    setHidden(y > prev && y > 200 && !open);
   });
 
   return (
     <>
-      <motion.header
-        animate={{ y: hidden ? "-110%" : "0%" }}
-        transition={{ duration: 0.4, ease: EASE }}
-        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-          scrolled && !open ? "bg-paper/80 backdrop-blur-md" : ""
-        }`}
+      <header
+        className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${scrolled && !open ? "bg-paper/80 backdrop-blur-md" : ""
+          }`}
       >
         <nav className="mx-auto grid max-w-[1600px] grid-cols-[1fr_auto] items-center px-6 py-5 md:grid-cols-[1fr_auto_1fr] md:px-8">
           <Link href="/" className="font-display text-xl font-bold tracking-tight">
@@ -69,7 +63,7 @@ export default function Navbar() {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       <AnimatePresence>
         {open && (
